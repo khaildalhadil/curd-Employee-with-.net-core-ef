@@ -1,5 +1,6 @@
 ﻿
 using Emp.Infrastructure;
+using Employees.Application.Dtos.EmployeeDto;
 using Employees.Domain.Entities;
 using Employees.Infrastructure;
 using Microsoft.EntityFrameworkCore;
@@ -16,20 +17,23 @@ namespace Emp.Infrastructure.service
         {
             return _context.Employees.ToListAsync();
         }
-        public async Task<Employee> AddEmployee(Employee employee)
+
+        public async Task<Employee?> GetEmpByID(int id)
         {
+            var emp = await _context.Employees.FindAsync(id);
+            return emp;
+        }
+        public async Task<Employee> AddEmployee(CreateEmployeeDto employeeDto)
+        {
+            Employee employee = CreateEmployeeDto.ToEntity(employeeDto);
             await _context.Employees.AddAsync(employee);
             await _context.SaveChangesAsync();
             return employee;
         }
 
-        public async Task<Employee> GetEmpByID(int id)
+        public async Task<Employee> UpdateEmp(CreateEmployeeDto employeeDto)
         {
-            return await _context.Employees.FindAsync(id);
-        }
-
-        public async Task<Employee> UpdateEmp(Employee employee)
-        {
+            Employee employee = CreateEmployeeDto.ToEntity(employeeDto);
             _context.Employees.Update(employee);
             await _context.SaveChangesAsync();
             return employee;

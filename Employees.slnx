@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
   <Project Path="Employees.Application/Employees.Application.csproj" />
   <Project Path="Employees.Domain/Employees.Domain.csproj" />
   <Project Path="Employees.Infrastructure/Employees.Infrastructure.csproj" />

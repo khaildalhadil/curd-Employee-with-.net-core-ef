@@ -1,6 +1,7 @@
 ﻿//using Emp.Application.service;
 
 using Emp.Infrastructure.service;
+using Employees.Application.Dtos.EmployeeDto;
 using Employees.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,14 +9,16 @@ namespace Employees.ApiControllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class EmpController(IEmployeeService employeeService) : Controller
+public class EmpController(IEmployeeService employeeService, ILogger<EmpController> logger) : Controller
 {
     private readonly IEmployeeService _service = employeeService;
+    private readonly ILogger<EmpController> _logger = logger;
     [HttpGet]
     public async  Task<IActionResult> GetAllEmployees()
     {
         var allEmp = await _service.GetAllEmps();
         if (allEmp.Count < 1) return NotFound();
+        _logger.LogInformation("Show All Employees");
         return Ok(allEmp);
     }
 
@@ -29,16 +32,17 @@ public class EmpController(IEmployeeService employeeService) : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddEmp([FromBody] Employee emp)
+    public async Task<IActionResult> AddEmp([FromBody] CreateEmployeeDto emp)
     {
+        if (!ModelState.IsValid) return BadRequest(ModelState);
         await _service.AddEmployee(emp);
         return Ok(emp);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateEmp([FromRoute] int id, [FromBody] Employee emp)
+    public async Task<IActionResult> UpdateEmp([FromRoute] int id, [FromBody] CreateEmployeeDto employeeToUpdate)
     {
-        var employee = await _service.UpdateEmp(emp);
+        var employee = await _service.UpdateEmp(employeeToUpdate);
         if (employee is null) return NotFound($"Employee with ID: {id} not found.");
         return Ok(employee);
     }

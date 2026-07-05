@@ -1,4 +1,5 @@
 ﻿
+using Employees.Application.Dtos.EmployeeDto;
 using Employees.Domain.Entities;
 
 namespace Emp.Infrastructure.service
@@ -7,8 +8,9 @@ namespace Emp.Infrastructure.service
     {
         Task<List<Employee>> GetAllEmps();
         Task<Employee> GetEmpByID(int id);
-        Task<Employee> AddEmployee(Employee employee);
-        Task<Employee> UpdateEmp(Employee employee);
+        Task<Employee> AddEmployee(CreateEmployeeDto employeeDto);
+        Task<Employee> UpdateEmp(CreateEmployeeDto employeeDto);
         void DeleteEmp(Employee employee);
+
     }
 }
