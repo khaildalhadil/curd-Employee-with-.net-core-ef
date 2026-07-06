@@ -1,21 +1,18 @@
-﻿//using Emp.Application.service;
-
-using Emp.Infrastructure.service;
-using Employees.Application.Dtos.EmployeeDto;
-using Employees.Domain.Entities;
+﻿using HRMangment.Application.Dtos.EmployeeDto;
+using HRMangment.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Employees.ApiControllers;
+namespace HRMangment.Api.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
-public class EmpController(IEmployeeService employeeService, ILogger<EmpController> logger) : Controller
+[Route("api/[controller]/[action]")]
+public class EmployeesController(IEmployeeService employeeService, ILogger<EmployeesController> logger) : Controller
 {
     private readonly IEmployeeService _service = employeeService;
-    private readonly ILogger<EmpController> _logger = logger;
+    private readonly ILogger<EmployeesController> _logger = logger;
     [HttpGet]
-    public async  Task<IActionResult> GetAllEmployees()
-    {
+    public async Task<IActionResult> GetAllEmployees()
+    { 
         var allEmp = await _service.GetAllEmps();
         if (allEmp.Count < 1) return NotFound();
         _logger.LogInformation("Show All Employees");
@@ -25,14 +22,13 @@ public class EmpController(IEmployeeService employeeService, ILogger<EmpControll
     [HttpGet("{id}")]
     public async Task<IActionResult> GetEmployeeById(int id)
     {
-        // Logic to retrieve employee by ID
         var employee = await _service.GetEmpByID(id);
         if (employee is null) return NotFound($"Employee with ID: {id} not found.");
         return Ok(employee);
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddEmp([FromBody] CreateEmployeeDto emp)
+    public async Task<IActionResult> AddEmployee([FromBody] CreateEmployeeDto emp)
     {
         if (!ModelState.IsValid) return BadRequest(ModelState);
         await _service.AddEmployee(emp);
@@ -40,7 +36,7 @@ public class EmpController(IEmployeeService employeeService, ILogger<EmpControll
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateEmp([FromRoute] int id, [FromBody] CreateEmployeeDto employeeToUpdate)
+    public async Task<IActionResult> UpdateEmployee([FromRoute] int id, [FromBody] CreateEmployeeDto employeeToUpdate)
     {
         var employee = await _service.UpdateEmp(employeeToUpdate);
         if (employee is null) return NotFound($"Employee with ID: {id} not found.");
@@ -48,7 +44,7 @@ public class EmpController(IEmployeeService employeeService, ILogger<EmpControll
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteEmp([FromRoute] int id)
+    public async Task<IActionResult> DeleteEmployee([FromRoute] int id)
     {
         var employee = await _service.GetEmpByID(id);
         if (employee is null) return NotFound($"Employee with ID: {id} not found.");

@@ -1,4 +1,4 @@
-using Employees.Infrastructure.Extenstions;
+using HRMangment.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSwaggerGen();

@@ -1,8 +1,7 @@
-﻿using Employees.Domain.Entities;
+﻿using HRMangment.Domain.Entities;
 using System.ComponentModel.DataAnnotations;
 
-
-namespace Employees.Application.Dtos.EmployeeDto;
+namespace HRMangment.Application.Dtos.EmployeeDto;
 
 public class CreateEmployeeDto
 {

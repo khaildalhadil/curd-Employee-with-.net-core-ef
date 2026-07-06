@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Employees.Domain.Entities;
+namespace HRMangment.Domain.Entities;
 
 public class Employee
 {

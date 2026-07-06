@@ -1,7 +1,7 @@
-﻿using Employees.Domain.Entities;
+﻿using HRMangment.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace Employees.Infrastructure;
+namespace HRMangment.Infrastructure.Database;
 
 public class EmpDbContext(DbContextOptions<EmpDbContext> options) : DbContext(options)
 {
