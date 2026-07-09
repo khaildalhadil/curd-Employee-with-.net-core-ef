@@ -10,6 +10,7 @@ public class EmployeesController(IEmployeeService employeeService, ILogger<Emplo
 {
     private readonly IEmployeeService _service = employeeService;
     private readonly ILogger<EmployeesController> _logger = logger;
+
     [HttpGet]
     public async Task<IActionResult> GetAllEmployees()
     { 

@@ -1,4 +1,5 @@
 ﻿using HRMangment.Application.Interfaces;
+using HRMangment.Domain.IdentityEntities;
 using HRMangment.Infrastructure.Database;
 using HRMangment.Infrastructure.services;
 using Microsoft.EntityFrameworkCore;
@@ -13,7 +14,7 @@ public static class DependencyInjection
     {
         
         services.AddDbContext<EmpDbContext>(options => options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
-
+        //services.AddIdentityApiEndpoints<ApplicationUser>()
         services.AddScoped<IEmployeeService, EmployeeService>();
 
     }
